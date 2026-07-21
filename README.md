@@ -22,6 +22,7 @@ Requires Go 1.22 or later.
 | Attack   | Function  | Recovers when                                  |
 | -------- | --------- | ---------------------------------------------- |
 | Wiener   | `Wiener`  | The private exponent `d` is small (`d < N^(1/4)/3`) |
+| WienerLat| `WienerLat` | The private exponent `d` is small (lattice‑based variant using Lagrange‑Gauss reduction) |
 
 More attacks are planned; the table above lists what ships today.
 
@@ -59,9 +60,16 @@ func main() {
 }
 ```
 
-On success `Wiener` returns the private exponent `d` and the two prime factors
-`p` and `q` of `N`. When no small exponent is found — the usual case for a
-securely generated key — it returns `ErrNotVulnerable` and nil results.
+The lattice‑based variant `WienerLat` works identically, with the same
+signature and recovery conditions:
+
+```go
+d, p, q, err := cryptowedge.WienerLat(N, e)
+```
+
+On success both functions return the private exponent `d` and the two prime
+factors `p` and `q` of `N`. When no small exponent is found — the usual case
+for a securely generated key — they return `ErrNotVulnerable` and nil results.
 
 ## Scope and authorization
 
