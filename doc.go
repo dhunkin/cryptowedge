@@ -11,6 +11,10 @@
 // Wiener implements Wiener's attack, recovering the private exponent of RSA
 // keys with a small d (roughly d < N^(1/4)/3).
 //
+// WienerLat implements a lattice-based variant of Wiener's attack, using
+// Lagrange-Gauss lattice reduction to recover the private exponent under
+// the same small-d condition.
+//
 // # Usage
 //
 // These functions succeed only when the targeted weakness is present; against

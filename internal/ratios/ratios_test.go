@@ -45,7 +45,7 @@ func TestBuildChainRatios(t *testing.T) {
 
 			for i := 0; i < maxCheck; i++ {
 				if result[i].Cmp(big.NewInt(tt.expected[i])) != 0 {
-					t.Errorf("At position %d: expected %d, got %s",
+					t.Errorf("at position %d: expected %d, got %s",
 						i, tt.expected[i], result[i].String())
 				}
 			}
@@ -68,11 +68,11 @@ func TestTransformChainRatios(t *testing.T) {
 	expectedQ := []int64{1, 0, 1, 2, 3, 17, 37}
 
 	if len(p) != len(expectedP) {
-		t.Errorf("Expected p length %d, got %d", len(expectedP), len(p))
+		t.Errorf("expected p length %d, got %d", len(expectedP), len(p))
 	}
 
 	if len(q) != len(expectedQ) {
-		t.Errorf("Expected q length %d, got %d", len(expectedQ), len(q))
+		t.Errorf("expected q length %d, got %d", len(expectedQ), len(q))
 	}
 
 	for i := 0; i < len(expectedP) && i < len(p); i++ {
@@ -94,6 +94,6 @@ func TestTransformChainRatios(t *testing.T) {
 	right := new(big.Int).Mul(finalP, big.NewInt(37))
 
 	if left.Cmp(right) != 0 {
-		t.Errorf("Final convergent %s/%s does not equal 1234/37", finalP.String(), finalQ.String())
+		t.Errorf("final convergent %s/%s does not equal 1234/37", finalP.String(), finalQ.String())
 	}
 }
